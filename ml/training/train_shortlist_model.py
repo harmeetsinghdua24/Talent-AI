@@ -35,7 +35,10 @@ FEATURE_COLUMNS = [
 LABEL_COLUMN = "label"
 
 DATA_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "training_data.csv")
-MODEL_OUT_DIR = os.path.join(os.path.dirname(__file__), "..", "models")
+MODEL_OUT_DIR = os.path.join(
+    os.path.dirname(__file__),
+    "..", "..", "backend", "app", "ml", "artifacts"
+)
 METRICS_OUT = os.path.join(os.path.dirname(__file__), "..", "evaluation", "metrics.json")
 
 
