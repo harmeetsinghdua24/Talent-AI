@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
+from typing import Literal
 
 from app.core.database import get_db
 from app.models.models import Application, Job, User, ApplicationStatus, MatchScore, Candidate, Shortlist
@@ -18,7 +19,7 @@ def rank_candidates(
     user: User = Depends(require_recruiter),
     min_score: float = Query(0.0, ge=0.0, le=1.0),
     status: str | None = None,
-    sort_by: str = Query("overall_score", enum=["overall_score", "experience", "applied_at"]),
+    sort_by: Literal["overall_score", "experience", "applied_at"] = Query("overall_score"),
     page: int = Query(1, ge=1),
     page_size: int = Query(20, ge=1, le=100),
 ):
